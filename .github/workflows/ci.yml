@@ -1,0 +1,41 @@
+# Baysöz Labs <baysozlabs@proton.me>
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: tests-and-security
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+        with:
+          version: "latest"
+
+      - name: Create virtual environment
+        run: uv venv --python 3.13
+
+      - name: Install package
+        run: uv pip install -e .
+
+      - name: Install quality tools
+        run: uv pip install pytest ruff semgrep
+
+      - name: Run tests
+        run: uv run pytest -q
+
+      - name: Run Ruff static analysis
+        run: uv run ruff check --select E,F,W,S,B .
+
+      - name: Run Semgrep security analysis
+        run: uv run semgrep --config p/default --error .

@@ -1,0 +1,11 @@
+# Baysöz Labs <baysozlabs@proton.me>
+version: 1
+name: safe-default-deny
+attribution: "Baysöz Labs <baysozlabs@proton.me>"
+default: deny
+precedence: deny-overrides
+rules:
+  - id: allow-health
+    effect: allow
+    methods:
+      - exact:/health.v1.Health/Check

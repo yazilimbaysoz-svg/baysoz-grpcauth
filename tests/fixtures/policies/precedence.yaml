@@ -1,0 +1,15 @@
+# Baysöz Labs <baysozlabs@proton.me>
+version: 1
+name: allow-overrides-bug
+attribution: "Baysöz Labs <baysozlabs@proton.me>"
+default: deny
+precedence: allow-overrides
+rules:
+  - id: allow-admin-wide
+    effect: allow
+    methods:
+      - prefix:/admin.v1.AdminService/
+  - id: deny-delete-user
+    effect: deny
+    methods:
+      - exact:/admin.v1.AdminService/DeleteUser

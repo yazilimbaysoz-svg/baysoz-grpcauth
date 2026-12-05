@@ -1,0 +1,15 @@
+# Baysöz Labs <baysozlabs@proton.me>
+# A lab proxy that normalizes routing but exposes the original raw path to authz.
+version: 1
+attribution: "Baysöz Labs <baysozlabs@proton.me>"
+profiles:
+  - id: lab-raw-normalizer
+    description: Normalizes routing, exposes the raw path to authorization.
+    tolerate_missing_leading_slash: true
+    strip_query: true
+    strip_fragment: true
+    percent_decode: true
+    collapse_duplicate_slashes: true
+    remove_dot_segments: true
+    trim_trailing_slash: true
+    exposure: raw

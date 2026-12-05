@@ -1,0 +1,86 @@
+# Baysöz Labs <baysozlabs@proton.me>
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-grpcauth"
+version = "1.0.0"
+description = "Offline gRPC method-path canonicalization and authorization-policy bypass oracle with adversarial witnesses and SARIF CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Baysöz Labs", email = "baysozlabs@proton.me" },
+]
+maintainers = [
+  { name = "Baysöz Labs", email = "baysozlabs@proton.me" },
+]
+keywords = [
+  "appsec",
+  "grpc",
+  "authorization",
+  "canonicalization",
+  "sarif",
+  "red-team",
+  "ci",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = [
+  "PyYAML>=6.0.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-grpcauth"
+Documentation = "https://github.com/yazilimbaysoz-svg/baysoz-grpcauth/tree/main/docs"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-grpcauth/issues"
+Security = "https://github.com/yazilimbaysoz-svg/baysoz-grpcauth/blob/main/SECURITY.md"
+"Market research" = "https://github.com/yazilimbaysoz-svg/baysoz-grpcauth/blob/main/docs/MARKET_RESEARCH.md"
+
+[project.scripts]
+baysoz-grpcauth = "baysoz_grpcauth.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_grpcauth"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/docs",
+  "/examples",
+  "/README.md",
+  "/LICENSE",
+  "/SECURITY.md",
+  "/CHANGELOG.md",
+  "/PLAN.md",
+  "/pyproject.toml",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

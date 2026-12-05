@@ -1,0 +1,16 @@
+# Baysöz Labs <baysozlabs@proton.me>
+version: 1
+name: cve-2026-33186-repro
+attribution: "Baysöz Labs <baysozlabs@proton.me>"
+default: allow
+precedence: deny-overrides
+rules:
+  - id: deny-admin-mutations
+    effect: deny
+    methods:
+      - exact:/admin.v1.AdminService/DeleteUser
+      - exact:/admin.v1.AdminService/RotateKey
+  - id: allow-health
+    effect: allow
+    methods:
+      - exact:/health.v1.Health/Check

@@ -1,0 +1,4 @@
+# Baysöz Labs <baysozlabs@proton.me>
+/admin.v1.AdminService/DeleteUser
+/admin.v1.AdminService/RotateKey
+/health.v1.Health/Check
